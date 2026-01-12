@@ -39708,7 +39708,7 @@
             // Buscar dados de todos os canais com os mesmos filtros (sem filtro de canal)
             salesData.forEach(row => {
                 const matchesFilters = (currentFilters.months.length === 0 || currentFilters.months.includes(row['Mês'])) &&
-                                     (!currentFilters.year || row['Ano'] === currentFilters.year) &&
+                                     matchesSelectedYear(row['Ano'], currentFilters.year) &&
                                      (!currentFilters.goalType || row['Tipo da Meta'] === currentFilters.goalType) &&
                                      (!currentFilters.productLine || row['Linha de Produto'] === currentFilters.productLine) &&
                                      (!currentFilters.product || row['Produto'] === currentFilters.product);
